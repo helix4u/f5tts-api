@@ -1,11 +1,46 @@
 .cursorrules
 *.log
-*.wav
-voice_profiles/
-app/voice_profiles/
-*.pt
 __pycache__/
 PLAN.md
-# Exclude all .txt files except requirements.txt
-*.txt
-!requirements.txt
+.env
+.env.*
+*.local
+*.tmp
+*.temp
+*.bak
+*.cache
+*.pid
+*.seed
+*.orig
+*.rej
+
+# Python envs and caches
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local model assets and caches
+weights/
+hf_cache/
+f5_tts_cache/
+tmp_downloads/
+tmp_backup_weights/
+
+# Generated outputs
+test_outputs/
+voice_profiles/
+voice_profiles/*/generated/
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.m4a
+*.png
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini

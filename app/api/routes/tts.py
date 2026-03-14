@@ -2,14 +2,35 @@ from fastapi import APIRouter, HTTPException, Depends
 from fastapi.responses import FileResponse
 from app.core.security import validate_token
 from app.api.models.tts import TTSRequest
-from app.services.tts_service import F5TTSService
 import logging
-import os
+from typing import Optional, TYPE_CHECKING
 from app.core.config import settings
+
+if TYPE_CHECKING:
+    from app.services.tts_service import F5TTSService
 
 router = APIRouter(prefix="/tts")
 logger = logging.getLogger(__name__)
-tts_service = None
+tts_service: Optional["F5TTSService"] = None
+tts_service_voice: Optional[str] = None
+
+
+def _get_tts_service(voice_profile: str) -> "F5TTSService":
+    """Lazily import and initialize the TTS service for the requested voice."""
+    global tts_service, tts_service_voice
+
+    if tts_service is not None and tts_service_voice == voice_profile:
+        return tts_service
+
+    from app.services.tts_service import F5TTSService
+
+    logger.info("Initializing TTS service for voice profile '%s'", voice_profile)
+    tts_service = F5TTSService(
+        model_dir=settings.MODEL_DIR,
+        voice_profile=voice_profile,
+    )
+    tts_service_voice = voice_profile
+    return tts_service
 
 @router.post("/synthesize")
 async def synthesize_speech(
@@ -20,16 +41,10 @@ async def synthesize_speech(
     Synthesize speech from text using specified voice profile
     """
     try:
-        global tts_service
-        if tts_service is None:
-            logger.info("Initializing TTS service")
-            tts_service = F5TTSService(
-                model_dir=settings.MODEL_DIR,
-                voice_profile=request.voice_profile
-            )
+        service = _get_tts_service(request.voice_profile)
         
         logger.info(f"Synthesizing speech for text: {request.text[:50]}...")
-        output_path = tts_service.synthesize(
+        output_path = service.synthesize(
             text=request.text
         )
         

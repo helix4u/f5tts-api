@@ -1,6 +1,7 @@
-import jwt
-from datetime import datetime, timedelta
 import os
+from datetime import datetime, timedelta
+
+from jose import jwt
 
 def generate_test_token():
     """Generate a test JWT token"""

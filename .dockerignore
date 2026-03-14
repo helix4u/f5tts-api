@@ -1,0 +1,16 @@
+.git
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+venv
+.venv
+weights
+voice_profiles
+f5_tts_cache
+hf_cache
+tmp_downloads
+tmp_backup_weights
+test_outputs
+test_output.wav

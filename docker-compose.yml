@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   api:
     build: .
@@ -8,7 +6,7 @@ services:
     volumes:
       - ./weights:/app/weights:ro
       - ./voice_profiles:/app/voice_profiles
-      - ./f5_tts_cache:/root/.cache/f5_tts
+      - ./hf_cache:/root/.cache/huggingface
     environment:
       - MODEL_DIR=weights
       - VOICE_PROFILES_DIR=voice_profiles
@@ -24,4 +22,4 @@ services:
             - driver: nvidia
               count: 1
               capabilities: [gpu]
-    command: python -m app.start 
+    command: python -m app.start

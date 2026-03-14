@@ -1,10 +1,10 @@
-from pydantic_settings import BaseSettings
+from pydantic import BaseSettings
 from typing import List
 import os
 
 class Settings(BaseSettings):
     API_V1_STR: str = "/api/v1"
-    PROJECT_NAME: str = "F5-TTS API"
+    PROJECT_NAME: str = "Legacy Voice API"
     PORT: int = int(os.getenv("PORT", "8081"))
     
     # Security

@@ -10,7 +10,7 @@ def verify_setup():
     required_dirs = [
         "weights",
         "voice_profiles",
-        "f5_tts_cache"
+        "hf_cache"
     ]
     
     required_files = [

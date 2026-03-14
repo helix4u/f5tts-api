@@ -11,8 +11,8 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="F5-TTS API",
-    description="Text-to-Speech API using F5-TTS model",
+    title="Legacy Voice API",
+    description="FastAPI service backed by the vendored legacy voice synthesis engine in this repository.",
     version="1.0.0"
 )
 
